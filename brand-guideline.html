@@ -72,6 +72,24 @@
         color: var(--red);
       }
 
+      .nav-toggle {
+        display: none;
+        background: transparent;
+        border: 1px solid var(--red);
+        color: var(--white);
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        padding: 6px 14px;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        border-radius: 4px;
+      }
+      .nav-toggle:hover {
+        background: var(--red);
+        color: var(--white);
+      }
+
       .nav-links {
         display: flex;
         gap: 32px;
@@ -959,8 +977,31 @@
         nav {
           padding: 0 24px;
         }
+        .nav-toggle {
+          display: block;
+        }
         .nav-links {
           display: none;
+          flex-direction: column;
+          position: absolute;
+          top: 64px;
+          left: 0;
+          right: 0;
+          background: rgba(10, 10, 10, 0.98);
+          border-bottom: 1px solid var(--black-border);
+          padding: 24px 40px;
+          gap: 20px;
+          text-align: center;
+          opacity: 0;
+          transform: translateY(-10px);
+          transition: transform 0.3s ease, opacity 0.3s ease;
+          pointer-events: none;
+        }
+        .nav-links.active {
+          display: flex;
+          opacity: 1;
+          transform: translateY(0);
+          pointer-events: auto;
         }
         .grid-2,
         .grid-3,
@@ -1004,7 +1045,10 @@
           ><span>SAE</span> AQIQAH</a
         >
       </div>
-      <ul class="nav-links">
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle Menu">
+        MENU
+      </button>
+      <ul class="nav-links" id="navLinks">
         <li><a href="index.html">← Home</a></li>
         <li><a href="#brand-identity">Brand</a></li>
         <li><a href="#colors">Warna</a></li>
@@ -2788,5 +2832,34 @@
         Malang, Jawa Timur · بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ
       </div>
     </footer>
+
+    <!-- JS for Mobile Nav Toggle -->
+    <script>
+      const navToggle = document.getElementById('navToggle');
+      const navLinks = document.getElementById('navLinks');
+
+      if (navToggle && navLinks) {
+        navToggle.addEventListener('click', () => {
+          const isActive = navLinks.classList.toggle('active');
+          navToggle.textContent = isActive ? 'CLOSE' : 'MENU';
+        });
+
+        // Close menu when clicking on any nav link
+        navLinks.querySelectorAll('a').forEach(link => {
+          link.addEventListener('click', () => {
+            navLinks.classList.remove('active');
+            navToggle.textContent = 'MENU';
+          });
+        });
+
+        // Close menu when clicking outside
+        document.addEventListener('click', (e) => {
+          if (!navToggle.contains(e.target) && !navLinks.contains(e.target)) {
+            navLinks.classList.remove('active');
+            navToggle.textContent = 'MENU';
+          }
+        });
+      }
+    </script>
   </body>
 </html>
